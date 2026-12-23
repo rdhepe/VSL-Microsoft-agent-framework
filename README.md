@@ -206,4 +206,4 @@ See [CHANGELOG.md](https://github.com/supersemantics/VSL-Microsoft-agent-framewo
 
 ## License
 
-MIT -- see LICENSE. Copyright Super Semantics.
+Apache License 2.0. See [LICENSE](https://github.com/supersemantics/VSL-Microsoft-agent-framework/blob/HEAD/LICENSE) and [NOTICE](https://github.com/supersemantics/VSL-Microsoft-agent-framework/blob/HEAD/NOTICE). Copyright Super Semantics.
