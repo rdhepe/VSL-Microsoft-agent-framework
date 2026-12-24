@@ -203,3 +203,14 @@ async def test_denials_carry_the_configured_identity():
     with pytest.raises(ValueError):
         MAFAdapter(identity_key="")
 
+
+@pytest.mark.parametrize("answer", ["false", 0, 1, None])
+async def test_a_rule_that_does_not_answer_true_or_false_stops_the_run(answer):
+    async def rule(_):
+        return answer
+
+    call_next = _Counter()
+    middleware = VSLFunctionMiddleware(_adapter.compile_invariant(_make_invariant(rule)))
+    with pytest.raises(_FAILURE_BASE) as info:
+        await middleware.process(_MockContext("my_tool"), call_next)
+    assert call_next.calls == 0 and isinstance(info.value.__cause__, TypeError)
